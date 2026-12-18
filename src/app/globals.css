@@ -1,0 +1,282 @@
+@import "tailwindcss";
+
+:root {
+  --bg-crema: #0c1b2a;
+  --bg-pergamino: #fffdf9;
+  --tinta: #1c1917;
+  --carmesi: #7f1d1d;
+  --pino: #14532d;
+  --dorado: #d97706;
+}
+
+body {
+  background-color: var(--bg-crema);
+  color: var(--tinta);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  background-image:
+    linear-gradient(
+      to bottom,
+      rgba(12, 27, 42, 0.78),
+      rgba(19, 56, 39, 0.80),
+      rgba(69, 10, 10, 0.86)
+    ),
+    url("/images/fondo-navideno.jpg");
+  background-size: cover;
+  background-position: center bottom;
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+.font-display {
+  font-family: var(--font-display), Georgia, serif;
+}
+
+.font-handwriting {
+  font-family: var(--font-handwriting), "Brush Script MT", cursive;
+}
+
+.papel-postal {
+  background-color: #fdf6e9;
+  background-image:
+    radial-gradient(circle at 90% 10%, rgba(180, 83, 9, 0.06) 0%, transparent 45%),
+    radial-gradient(circle at 10% 90%, rgba(155, 27, 48, 0.04) 0%, transparent 40%),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 35px,
+      rgba(180, 83, 9, 0.08) 35px,
+      rgba(180, 83, 9, 0.08) 36px
+    );
+}
+
+.borde-postal {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #9b1b30 0px,
+    #9b1b30 14px,
+    #fdf8f2 14px,
+    #fdf8f2 24px,
+    #14532d 24px,
+    #14532d 38px,
+    #fdf8f2 38px,
+    #fdf8f2 48px
+  );
+}
+
+@keyframes trineoVuelo {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(-1deg);
+  }
+  50% {
+    transform: translateY(-7px) rotate(1.2deg);
+  }
+}
+
+@keyframes renoGalope {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-3px) rotate(-1.5deg);
+  }
+}
+
+@keyframes narizBrillo {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.2);
+  }
+}
+
+@keyframes estrellaParpadeo {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes copoCaida {
+  0% {
+    transform: translateY(-10px);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(220px);
+    opacity: 0;
+  }
+}
+
+@keyframes progresoSanta {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+@keyframes nieveFondoCaida {
+  0% {
+    transform: translate3d(0, -6vh, 0);
+  }
+  100% {
+    transform: translate3d(var(--nieve-deriva, 12px), 108vh, 0);
+  }
+}
+
+@keyframes auroraOndas {
+  0%,
+  100% {
+    transform: translate3d(-6%, 0, 0) scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate3d(6%, -4%, 0) scale(1.08);
+    opacity: 0.85;
+  }
+}
+
+@keyframes anilloRotacion {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes anilloRotacionInversa {
+  0% {
+    transform: rotate(360deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes barraEntrada {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes santaTomaCarta {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(5px, -4px, 0) rotate(-4deg);
+  }
+}
+
+@keyframes trineoProgreso {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(204px, 0, 0);
+  }
+}
+
+.trineo-vuelo {
+  animation: trineoVuelo 2.4s ease-in-out infinite;
+}
+
+.reno-galope {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: renoGalope 1.1s ease-in-out infinite;
+}
+
+.nariz-brillo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: narizBrillo 1.1s ease-in-out infinite;
+}
+
+.estrella-parpadeo {
+  animation: estrellaParpadeo 1.8s ease-in-out infinite;
+}
+
+.copo-caida {
+  animation: copoCaida 3.6s linear infinite;
+}
+
+.progreso-santa {
+  animation: progresoSanta 1.5s ease-in-out infinite;
+}
+
+.nieve-fondo-copo {
+  will-change: transform;
+  animation-name: nieveFondoCaida;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.aurora-ondas {
+  animation: auroraOndas 5s ease-in-out infinite;
+}
+
+.anillo-rotacion {
+  animation: anilloRotacion 12s linear infinite;
+}
+
+.anillo-rotacion-inversa {
+  animation: anilloRotacionInversa 9s linear infinite;
+}
+
+.barra-entrada {
+  transform-origin: left;
+  animation: barraEntrada 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.trineo-progreso {
+  animation: trineoProgreso 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.santa-toma-carta {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: santaTomaCarta 2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trineo-vuelo,
+  .reno-galope,
+  .nariz-brillo,
+  .estrella-parpadeo,
+  .copo-caida,
+  .progreso-santa,
+  .aurora-ondas,
+  .anillo-rotacion,
+  .anillo-rotacion-inversa,
+  .barra-entrada,
+  .trineo-progreso,
+  .santa-toma-carta {
+    animation: none;
+  }
+
+  .nieve-fondo-copo {
+    display: none;
+    animation: none;
+  }
+}
